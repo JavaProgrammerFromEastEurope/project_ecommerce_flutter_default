@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_e_commerce_2025/controllers/theme_controller.dart';
+import 'package:flutter_e_commerce_2025/utils/app_themes.dart';
+import 'package:flutter_e_commerce_2025/view/splash_screen.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+
+void main() async {
+  await GetStorage.init();
+  Get.put(ThemeController());
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final themeController = Get.find<ThemeController>();
+    return GetMaterialApp(
+        home: const SplashScreen(),
+        theme: AppThemes.light,
+        darkTheme: AppThemes.dark,
+        themeMode: themeController.theme,
+        defaultTransition: Transition.fade,
+        );
+  }
+}
